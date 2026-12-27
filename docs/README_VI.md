@@ -327,6 +327,15 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 
 ## Lịch sử phiên bản
 
+### v2.21.0-beta.33
+
+**Tính năng mới**
+- **composer** Khi dán nhiều tệp cùng lúc, tất cả đều được đính kèm thay vì chỉ tệp đầu tiên. Nếu vượt quá 5 tệp đính kèm, các tệp cục bộ còn lại được chèn dưới dạng tham chiếu (PR #899)
+- **composer** Có thể dán thư mục vào ô nhập, thư mục được chèn dưới dạng tham chiếu (PR #899)
+
+**Sửa lỗi**
+- **quota** Sửa lỗi ngày và thứ tự của chu kỳ trước hiển thị sai trong biểu đồ thay đổi hạn mức sau khi hạn mức được đặt lại sớm
+
 ### v2.21.0-beta.32
 
 **Tính năng mới**
@@ -354,6 +363,9 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **sidebar** Sửa lỗi thay đổi số cuộc trò chuyện hiển thị cho mỗi dự án ở thanh bên không có tác dụng trên Antigravity 2.43 trở lên (PR #880)
 - **subagents** Sửa lỗi nội dung chưa gửi xuất hiện ở phiên khác khi chuyển giữa các phiên tác nhân phụ (PR #875)
 
+<details>
+<summary>v2.21.0-beta.30 / v2.20.0</summary>
+
 ### v2.21.0-beta.30
 
 **Tính năng mới**
@@ -370,9 +382,6 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **updates** Sửa lỗi không tải được bản cập nhật qua proxy trên một số phiên bản Node.js. Nếu cập nhật lên phiên bản này vẫn thất bại, hãy tạm tắt proxy rồi thử lại hoặc cài đặt thủ công (#886)
 - **proxy** Sửa lỗi không kết nối được qua proxy tới địa chỉ HTTPS nhập bằng địa chỉ IP (#874, PR #876)
 - **subagents** Sửa lỗi tác nhân phụ Codex hiển thị tổng mức dùng của cả lượt chạy như mức chiếm ngữ cảnh, có thể báo sai 100% (#871)
-
-<details>
-<summary>v2.21.0-beta.29 / v2.20.0</summary>
 
 ### v2.21.0-beta.29
 

@@ -327,6 +327,15 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 
 ## Registro de cambios
 
+### v2.21.0-beta.33
+
+**Novedades**
+- **composer** Al pegar varios archivos se adjuntan todos, no solo el primero. A partir de 5 adjuntos, los demás archivos locales se insertan como referencias (PR #899)
+- **composer** Se pueden pegar carpetas en el cuadro de entrada y se insertan como referencias de carpeta (PR #899)
+
+**Correcciones**
+- **quota** Se corrigen la fecha y el orden incorrectos del ciclo anterior en el gráfico de evolución de la cuota tras un restablecimiento anticipado
+
 ### v2.21.0-beta.32
 
 **Novedades**
@@ -354,6 +363,9 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 - **sidebar** Se corrige que cambiar el número de conversaciones por proyecto en la barra lateral no tuviera efecto en Antigravity 2.43 y posteriores (PR #880)
 - **subagents** Se corrige que el texto sin enviar apareciera en otra sesión al cambiar entre sesiones de subagentes (PR #875)
 
+<details>
+<summary>v2.21.0-beta.30 / v2.20.0</summary>
+
 ### v2.21.0-beta.30
 
 **Novedades**
@@ -370,9 +382,6 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 - **updates** Se corrige la descarga de actualizaciones a través de un proxy con algunas versiones de Node.js. Si la actualización a esta versión sigue fallando, desactiva el proxy e inténtalo de nuevo, o instálala manualmente (#886)
 - **proxy** Se corrige la conexión a través de un proxy con direcciones HTTPS escritas como dirección IP (#874, PR #876)
 - **subagents** Se corrige que los subagentes de Codex mostraran el uso total de una ejecución como uso del contexto, a veces con un 100 % erróneo (#871)
-
-<details>
-<summary>v2.21.0-beta.29 / v2.20.0</summary>
 
 ### v2.21.0-beta.29
 

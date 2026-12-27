@@ -327,6 +327,15 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 
 ## Sürüm Notları
 
+### v2.21.0-beta.33
+
+**Yeni Özellikler**
+- **composer** Birden fazla dosya yapıştırıldığında yalnızca ilki değil, tümü eklenir. 5 eki aşan yerel dosyalar başvuru olarak eklenir (PR #899)
+- **composer** Klasörler giriş kutusuna yapıştırılabilir ve klasör başvurusu olarak eklenir (PR #899)
+
+**Hata Düzeltmeleri**
+- **quota** Kota erken sıfırlandıktan sonra plan kotası geçmişi grafiğinde önceki döngünün tarihinin ve sırasının yanlış gösterilmesi düzeltildi
+
 ### v2.21.0-beta.32
 
 **Yeni Özellikler**
@@ -354,6 +363,9 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **sidebar** Antigravity 2.43 ve sonrasında kenar çubuğunda proje başına gösterilen sohbet sayısını değiştirmenin etkisiz kalması düzeltildi (PR #880)
 - **subagents** Alt ajan oturumları arasında geçiş yapınca gönderilmemiş metnin başka bir oturumda görünmesi düzeltildi (PR #875)
 
+<details>
+<summary>v2.21.0-beta.30 / v2.20.0</summary>
+
 ### v2.21.0-beta.30
 
 **Yeni Özellikler**
@@ -370,9 +382,6 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **updates** Bazı Node.js sürümlerinde güncellemelerin proxy üzerinden indirilememesi düzeltildi. Bu sürüme güncelleme yine başarısız olursa proxy’yi geçici olarak kapatıp yeniden deneyin veya elle kurun (#886)
 - **proxy** IP adresi olarak girilen HTTPS adreslerine proxy üzerinden bağlanılamaması düzeltildi (#874, PR #876)
 - **subagents** Codex alt ajanlarının bir çalıştırmanın toplam kullanımını bağlam kullanımı gibi gösterip yanlışlıkla %100 yazması düzeltildi (#871)
-
-<details>
-<summary>v2.21.0-beta.29 / v2.20.0</summary>
 
 ### v2.21.0-beta.29
 

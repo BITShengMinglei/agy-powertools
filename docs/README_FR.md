@@ -327,6 +327,15 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 
 ## Historique des versions
 
+### v2.21.0-beta.33
+
+**Nouveautés**
+- **composer** Le collage de plusieurs fichiers les joint tous, et plus seulement le premier. Au-delà de 5 pièces jointes, les autres fichiers locaux sont insérés comme références (PR #899)
+- **composer** Les dossiers peuvent être collés dans la zone de saisie et sont insérés comme références de dossier (PR #899)
+
+**Corrections**
+- **quota** Correction de la date et de l’ordre erronés du cycle précédent dans le graphique d’évolution du quota après une réinitialisation anticipée
+
 ### v2.21.0-beta.32
 
 **Nouveautés**
@@ -354,6 +363,9 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **sidebar** Correction du nombre de conversations affichées par projet dans la barre latérale, dont la modification restait sans effet avec Antigravity 2.43 et versions ultérieures (PR #880)
 - **subagents** Correction du texte non envoyé qui apparaissait dans une autre session après un changement de session de sous-agent (PR #875)
 
+<details>
+<summary>v2.21.0-beta.30 / v2.20.0</summary>
+
 ### v2.21.0-beta.30
 
 **Nouveautés**
@@ -370,9 +382,6 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **updates** Correction du téléchargement des mises à jour via un proxy avec certaines versions de Node.js. Si la mise à jour vers cette version échoue encore, désactivez le proxy et réessayez, ou installez-la manuellement (#886)
 - **proxy** Correction de la connexion via un proxy aux adresses HTTPS saisies sous forme d'adresse IP (#874, PR #876)
 - **subagents** Correction des sous-agents Codex qui affichaient l'utilisation totale d'une exécution comme occupation du contexte, parfois à 100 % (#871)
-
-<details>
-<summary>v2.21.0-beta.29 / v2.20.0</summary>
 
 ### v2.21.0-beta.29
 

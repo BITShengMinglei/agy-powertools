@@ -327,6 +327,15 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 
 ## Changelog
 
+### v2.21.0-beta.33
+
+**Neue Funktionen**
+- **composer** Beim Einfügen mehrerer Dateien werden alle angehängt, nicht nur die erste. Ab mehr als 5 Anhängen werden die übrigen lokalen Dateien als Verweise eingefügt (PR #899)
+- **composer** Ordner können in das Eingabefeld eingefügt werden und erscheinen als Ordnerverweis (PR #899)
+
+**Fehlerbehebungen**
+- **quota** Falsches Datum und falsche Reihenfolge des vorherigen Zyklus im Diagramm zum Kontingentverlauf nach einem vorzeitigen Kontingent-Reset behoben
+
 ### v2.21.0-beta.32
 
 **Neue Funktionen**
@@ -354,6 +363,9 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **sidebar** Änderungen an der Anzahl der Unterhaltungen pro Projekt in der Seitenleiste wirken unter Antigravity 2.43 und neuer wieder (PR #880)
 - **subagents** Nicht gesendeter Text erscheint nach dem Wechsel zwischen Subagenten-Sitzungen nicht mehr in einer anderen Sitzung (PR #875)
 
+<details>
+<summary>v2.21.0-beta.30 / v2.20.0</summary>
+
 ### v2.21.0-beta.30
 
 **Neue Funktionen**
@@ -370,9 +382,6 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **updates** Updates lassen sich mit einigen Node.js-Versionen wieder über einen Proxy herunterladen. Falls das Update auf diese Version noch fehlschlägt, den Proxy vorübergehend ausschalten und erneut versuchen oder manuell installieren (#886)
 - **proxy** Als IP-Adresse eingetragene HTTPS-Endpunkte sind über einen Proxy wieder erreichbar (#874, PR #876)
 - **subagents** Codex-Subagenten zeigen den Gesamtverbrauch eines Laufs nicht mehr als Kontextnutzung an, was fälschlich 100 % ergeben konnte (#871)
-
-<details>
-<summary>v2.21.0-beta.29 / v2.20.0</summary>
 
 ### v2.21.0-beta.29
 

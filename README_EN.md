@@ -327,6 +327,15 @@ The extensions below are maintained and published independently by community aut
 
 ## Changelog
 
+### v2.21.0-beta.33
+
+**Features**
+- **composer** Pasting several files at once attaches all of them instead of only the first. Past 5 attachments, the other local files are inserted as references (PR #899)
+- **composer** Folders can be pasted into the input box and are inserted as folder references (PR #899)
+
+**Bug Fixes**
+- **quota** Fix the wrong date and order of the previous cycle in the "Plan quota history" chart after an early quota reset
+
 ### v2.21.0-beta.32
 
 **Features**
@@ -354,6 +363,9 @@ The extensions below are maintained and published independently by community aut
 - **sidebar** Fix changes to the number of conversations shown per project in the sidebar having no effect on Antigravity 2.43 and later (PR #880)
 - **subagents** Fix unsent text appearing in another session after switching between subagent sessions (PR #875)
 
+<details>
+<summary>v2.21.0-beta.30 / v2.20.0</summary>
+
 ### v2.21.0-beta.30
 
 **Features**
@@ -370,9 +382,6 @@ The extensions below are maintained and published independently by community aut
 - **updates** Fix updates failing to download through a proxy on some Node.js versions. If updating to this version still fails, turn the proxy off and try again, or install manually (#886)
 - **proxy** Fix HTTPS endpoints entered as an IP address failing to connect through a proxy (#874, PR #876)
 - **subagents** Fix Codex subagents showing the total usage of a run as context usage, which could read 100% (#871)
-
-<details>
-<summary>v2.21.0-beta.29 / v2.20.0</summary>
 
 ### v2.21.0-beta.29
 
