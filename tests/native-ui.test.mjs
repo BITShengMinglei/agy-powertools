@@ -25105,3 +25105,30 @@ test('Option/Alt+click on chat file links or file tree files opens with default 
 
   p.context.__agyPowertools.dispose();
 });
+
+test('Issue #897: an answer without the conversation does not replace known data or settings', async () => {
+  const p = page(true);
+  p.context.location.pathname = '/c/conv-two-hosts';
+  p.context.__agyNativeAdapter.installPage = () => true;
+  let env = null, reply = { conversationId: 'conv-two-hosts', turns: [], requests: [], settings: { contextRing: true }, contextWindow: { usedTokens: 10 } };
+  p.context.__agyPanels = value => { env = value; return { dispose() {} }; };
+  p.context.__agyInitialSettings = { enabled: true, contextRing: true };
+  p.context.__agyPowertoolsHost = raw => {
+    const req = JSON.parse(raw);
+    queueMicrotask(() => p.context.__agyPowertoolsReceive(req.id, req.method === 'state' ? reply : req.method === 'settings.get' ? p.context.__agyInitialSettings : {}));
+  };
+  vm.runInContext(source, p.context);
+  try {
+    await new Promise(r => setTimeout(r, 25));
+    await env.refreshState();
+    assert.equal(env.options().contextRing, true);
+    reply = { conversationId: '', turns: [], requests: [], settings: { contextRing: false } };
+    await env.refreshState();
+    assert.equal(env.options().contextRing, true);
+    reply = { conversationId: 'conv-two-hosts', turns: [], requests: [], settings: { contextRing: false } };
+    await env.refreshState();
+    assert.equal(env.options().contextRing, false, 'Later valid answers still apply');
+  } finally {
+    p.context.__agyPowertools?.dispose?.();
+  }
+});
