@@ -1,3 +1,4 @@
+import { composerPathToFileUri } from '../lib/native-composer-drop.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto, { createHash } from 'node:crypto';
@@ -1580,6 +1581,22 @@ test('native host scopes Office RPCs and re-probes local-only access after rende
       });
       return lastReply;
     };
+
+    // Pasted paths are looked up for local windows only.
+    const looked = await callRpc(90, 'composer.statPaths', { paths: [wsDir, insideCsv, join(wsDir, 'missing')] });
+    assert.deepEqual(looked.entries.map(item => [item.uri, item.isDirectory, item.exists]), [
+      [composerPathToFileUri(wsDir), true, true],
+      [composerPathToFileUri(insideCsv), false, true],
+      [composerPathToFileUri(join(wsDir, 'missing')), false, false]
+    ]);
+    currentSshKind = 'ssh';
+    contextId = 2;
+    await createContext();
+    assert.ok((await callRpc(91, 'composer.statPaths', { paths: [wsDir] })).error);
+    assert.ok((await callRpc(92, 'composer.readClipboardFiles')).error);
+    currentSshKind = 'local';
+    contextId = 3;
+    await createContext();
 
     // 1. Default officePreview=false: ensureLoaded returns disabled without injecting vendor, RPC throws disabled
     const evalCountBefore = evaluatedExpressions.length;
