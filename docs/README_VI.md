@@ -327,6 +327,21 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 
 ## Lịch sử phiên bản
 
+### v2.21.0-beta.32
+
+**Tính năng mới**
+- **plugins** Thêm Token Stats, hiển thị chi tiết mức sử dụng token, vào danh sách plugin đồng hành (PR #895)
+- **pricing** Chi phí rất nhỏ được hiển thị là `< $0.0001` thay vì bằng không (PR #893)
+
+**Sửa lỗi**
+- **overview** Sửa lỗi còn lại vùng vô hình nhưng vẫn bấm được ở bên phải sau khi thu gọn bảng Tổng quan đã ghim bằng phím tắt hoặc nút (PR #889)
+- **overview** Sửa lỗi các thẻ liên tục đổi vị trí khi dùng cùng plugin đồng hành cũng thêm thẻ vào Tổng quan (PR #887)
+- **quota** Sửa lỗi mức sử dụng trước khi hạn mức được đặt lại đôi khi vẫn bị tính vào tuần hiện tại (PR #898)
+- **quota** Sửa lỗi ước tính hạn mức tuần có thể luôn hiển thị `-` sau khi dùng hạn mức trên thiết bị khác (#896)
+- **wsl** Sửa lỗi ngữ cảnh và tốc độ liên tục biến mất trong cửa sổ Windows khi máy khác kết nối tới WSL qua SSH, hoặc khi chạy Antigravity bản Linux trong WSL (#897)
+- **files** Nêu rõ lý do khi không thể xem trước tệp Office nằm ngoài thư mục dự án hiện tại (#829)
+- **perf** Tổng quan nhanh trên thanh tiêu đề không còn làm mới khi cửa sổ bị ẩn (PR #892)
+
 ### v2.21.0-beta.31
 
 **Tính năng mới**
@@ -356,6 +371,9 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **proxy** Sửa lỗi không kết nối được qua proxy tới địa chỉ HTTPS nhập bằng địa chỉ IP (#874, PR #876)
 - **subagents** Sửa lỗi tác nhân phụ Codex hiển thị tổng mức dùng của cả lượt chạy như mức chiếm ngữ cảnh, có thể báo sai 100% (#871)
 
+<details>
+<summary>v2.21.0-beta.29 / v2.20.0</summary>
+
 ### v2.21.0-beta.29
 
 **Tính năng mới**
@@ -373,9 +391,6 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **remote-control** Giảm tình trạng bị treo khi tải tin nhắn cũ trong cuộc trò chuyện trên thiết bị khác (#845)
 - **progress** Sửa lỗi danh sách việc cũ chưa xong vẫn hiển thị sau khi các lượt trò chuyện sau đã kết thúc (#864)
 - **sync** Giảm lưu lượng của thư mục đồng bộ; lịch sử lớn được đồng bộ thưa hơn (#850)
-
-<details>
-<summary>v2.21.0-beta.28 / v2.20.0</summary>
 
 ### v2.21.0-beta.28
 

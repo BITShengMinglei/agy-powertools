@@ -327,6 +327,21 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 
 ## Changelog
 
+### v2.21.0-beta.32
+
+**Neue Funktionen**
+- **plugins** Token Stats, das den Token-Verbrauch aufschlüsselt, zur Liste der Begleit-Plugins hinzugefügt (PR #895)
+- **pricing** Sehr kleine Kosten werden als `< $0.0001` statt als null angezeigt (PR #893)
+
+**Fehlerbehebungen**
+- **overview** Unsichtbaren, aber anklickbaren Bereich rechts behoben, der nach dem Einklappen der angehefteten Übersicht per Tastenkürzel oder Schaltfläche zurückblieb (PR #889)
+- **overview** Ständig wechselnde Kartenpositionen behoben, wenn ein Begleit-Plugin ebenfalls Karten zur Übersicht hinzufügt (PR #887)
+- **quota** Behoben, dass Verbrauch vor einem Kontingent-Reset teilweise noch zur aktuellen Woche gezählt wurde (PR #898)
+- **quota** Behoben, dass die Schätzung des Wochenkontingents nach Nutzung auf einem anderen Gerät teilweise bei `-` blieb (#896)
+- **wsl** Behoben, dass Kontext und Geschwindigkeit im Windows-Fenster wiederholt verschwanden, wenn sich ein anderer Computer per SSH mit WSL verband oder die Linux-Version von Antigravity in WSL lief (#897)
+- **files** Zeigt den Grund an, wenn eine Office-Datei außerhalb des aktuellen Projektordners nicht in der Vorschau geöffnet werden kann (#829)
+- **perf** Die Schnellübersicht in der Titelleiste wird bei ausgeblendetem Fenster nicht mehr aktualisiert (PR #892)
+
 ### v2.21.0-beta.31
 
 **Neue Funktionen**
@@ -356,6 +371,9 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **proxy** Als IP-Adresse eingetragene HTTPS-Endpunkte sind über einen Proxy wieder erreichbar (#874, PR #876)
 - **subagents** Codex-Subagenten zeigen den Gesamtverbrauch eines Laufs nicht mehr als Kontextnutzung an, was fälschlich 100 % ergeben konnte (#871)
 
+<details>
+<summary>v2.21.0-beta.29 / v2.20.0</summary>
+
 ### v2.21.0-beta.29
 
 **Neue Funktionen**
@@ -373,9 +391,6 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **remote-control** Ältere Nachrichten in Unterhaltungen auf anderen Geräten bleiben beim Laden seltener hängen (#845)
 - **progress** Eine alte unfertige Aufgabenliste bleibt nach späteren Antworten nicht mehr im Aufgabenfortschritt stehen (#864)
 - **sync** Weniger Datenverkehr im Synchronisationsordner; große Verläufe werden seltener synchronisiert (#850)
-
-<details>
-<summary>v2.21.0-beta.28 / v2.20.0</summary>
 
 ### v2.21.0-beta.28
 

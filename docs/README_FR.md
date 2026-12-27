@@ -327,6 +327,21 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 
 ## Historique des versions
 
+### v2.21.0-beta.32
+
+**Nouveautés**
+- **plugins** Ajout de Token Stats, qui détaille l’utilisation des tokens, à la liste des plugins compagnons (PR #895)
+- **pricing** Les coûts très faibles s’affichent comme `< $0.0001` au lieu de zéro (PR #893)
+
+**Corrections**
+- **overview** Correction d’une zone invisible mais cliquable qui restait à droite après avoir replié l’aperçu épinglé avec le raccourci ou le bouton (PR #889)
+- **overview** Correction des cartes qui changeaient sans cesse de position avec un plugin compagnon ajoutant aussi des cartes à l’aperçu (PR #887)
+- **quota** Correction de l’utilisation antérieure à une réinitialisation du quota, parfois encore comptée dans la semaine en cours (PR #898)
+- **quota** Correction de l’estimation du quota hebdomadaire qui pouvait rester à `-` après une utilisation sur un autre appareil (#896)
+- **wsl** Correction du contexte et de la vitesse qui disparaissaient à répétition dans la fenêtre Windows lorsqu’un autre ordinateur se connecte à WSL en SSH, ou lorsque la version Linux d’Antigravity s’exécute dans WSL (#897)
+- **files** La raison est indiquée lorsqu’un fichier Office situé hors du dossier du projet actuel ne peut pas être prévisualisé (#829)
+- **perf** L’aperçu rapide de la barre de titre ne s’actualise plus lorsque la fenêtre est masquée (PR #892)
+
 ### v2.21.0-beta.31
 
 **Nouveautés**
@@ -356,6 +371,9 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **proxy** Correction de la connexion via un proxy aux adresses HTTPS saisies sous forme d'adresse IP (#874, PR #876)
 - **subagents** Correction des sous-agents Codex qui affichaient l'utilisation totale d'une exécution comme occupation du contexte, parfois à 100 % (#871)
 
+<details>
+<summary>v2.21.0-beta.29 / v2.20.0</summary>
+
 ### v2.21.0-beta.29
 
 **Nouveautés**
@@ -373,9 +391,6 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **remote-control** Réduction des blocages lors du chargement d'anciens messages dans les conversations d'autres appareils (#845)
 - **progress** Correction d'une ancienne liste de tâches inachevée qui restait affichée après la fin des échanges suivants (#864)
 - **sync** Réduction du trafic vers le dossier de synchronisation ; les historiques volumineux sont synchronisés moins souvent (#850)
-
-<details>
-<summary>v2.21.0-beta.28 / v2.20.0</summary>
 
 ### v2.21.0-beta.28
 

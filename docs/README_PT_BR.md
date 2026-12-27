@@ -327,6 +327,21 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 
 ## Registro de alterações
 
+### v2.21.0-beta.32
+
+**Novidades**
+- **plugins** Adicionado o Token Stats, que detalha o uso de tokens, à lista de plugins complementares (PR #895)
+- **pricing** Custos muito pequenos aparecem como `< $0.0001` em vez de zero (PR #893)
+
+**Correções**
+- **overview** Corrigida uma área invisível, mas clicável, que ficava à direita após recolher a visão geral fixada com o atalho ou o botão (PR #889)
+- **overview** Corrigida a troca constante de posição dos cartões ao usar um plugin complementar que também adiciona cartões à visão geral (PR #887)
+- **quota** Corrigido o uso anterior a uma redefinição da cota que às vezes ainda era contado na semana atual (PR #898)
+- **quota** Corrigida a estimativa da cota semanal que podia permanecer em `-` após o uso em outro dispositivo (#896)
+- **wsl** Corrigido o desaparecimento repetido do contexto e da velocidade na janela do Windows quando outro computador se conecta ao WSL por SSH, ou quando a versão Linux do Antigravity é executada no WSL (#897)
+- **files** O motivo é informado quando um arquivo do Office fora da pasta do projeto atual não pode ser pré-visualizado (#829)
+- **perf** A visão geral rápida da barra de título não é mais atualizada enquanto a janela está oculta (PR #892)
+
 ### v2.21.0-beta.31
 
 **Novidades**
@@ -356,6 +371,9 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 - **proxy** Correção da conexão por proxy com endereços HTTPS informados como endereço IP (#874, PR #876)
 - **subagents** Correção dos subagentes do Codex que exibiam o uso total de uma execução como uso do contexto, podendo mostrar 100% por engano (#871)
 
+<details>
+<summary>v2.21.0-beta.29 / v2.20.0</summary>
+
 ### v2.21.0-beta.29
 
 **Novidades**
@@ -373,9 +391,6 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 - **remote-control** Redução dos travamentos ao carregar mensagens antigas em conversas de outros dispositivos (#845)
 - **progress** Correção da lista de tarefas antiga e inacabada que continuava visível após o fim das respostas seguintes (#864)
 - **sync** Redução do tráfego da pasta de sincronização; históricos grandes são sincronizados com menos frequência (#850)
-
-<details>
-<summary>v2.21.0-beta.28 / v2.20.0</summary>
 
 ### v2.21.0-beta.28
 

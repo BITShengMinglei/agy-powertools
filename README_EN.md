@@ -327,6 +327,21 @@ The extensions below are maintained and published independently by community aut
 
 ## Changelog
 
+### v2.21.0-beta.32
+
+**Features**
+- **plugins** Add Token Stats, which shows a breakdown of token usage, to the companion plugin list (PR #895)
+- **pricing** Very small costs are shown as `< $0.0001` instead of zero (PR #893)
+
+**Bug Fixes**
+- **overview** Fix an invisible but clickable area left on the right after collapsing a pinned Overview panel with the shortcut or button (PR #889)
+- **overview** Fix cards repeatedly changing position when used with a companion plugin that also adds cards to Overview (PR #887)
+- **quota** Fix usage from before a quota reset still being counted in the current week in some cases (PR #898)
+- **quota** Fix the weekly quota estimate staying at `-` in some cases after quota was used on another device (#896)
+- **wsl** Fix context and speed repeatedly disappearing in the Windows window when another computer connects to WSL over SSH, or when the Linux version of Antigravity runs in WSL (#897)
+- **files** Explain why an Office file outside the current project folder cannot be previewed (#829)
+- **perf** Stop refreshing the title bar quick overview while the window is hidden (PR #892)
+
 ### v2.21.0-beta.31
 
 **Features**
@@ -356,6 +371,9 @@ The extensions below are maintained and published independently by community aut
 - **proxy** Fix HTTPS endpoints entered as an IP address failing to connect through a proxy (#874, PR #876)
 - **subagents** Fix Codex subagents showing the total usage of a run as context usage, which could read 100% (#871)
 
+<details>
+<summary>v2.21.0-beta.29 / v2.20.0</summary>
+
 ### v2.21.0-beta.29
 
 **Features**
@@ -373,9 +391,6 @@ The extensions below are maintained and published independently by community aut
 - **remote-control** Reduce loading stalls when reading older messages in conversations on other devices (#845)
 - **progress** Fix an old unfinished task list staying in Task Progress after later turns have ended (#864)
 - **sync** Reduce traffic to the sync folder; large histories now sync less often (#850)
-
-<details>
-<summary>v2.21.0-beta.28 / v2.20.0</summary>
 
 ### v2.21.0-beta.28
 
