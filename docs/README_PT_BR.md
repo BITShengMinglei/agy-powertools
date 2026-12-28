@@ -327,6 +327,18 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 
 ## Registro de alterações
 
+### v2.21.0-beta.34
+
+**Novidades**
+- **ai** O aprimoramento de prompts pode ajustar a ordem e a redação ao modelo selecionado. Desativado por padrão (PR #904)
+- **ai** Mais formatos de chaves são ocultados no conteúdo enviado a serviços de IA (PR #905)
+
+**Correções**
+- **update** Corrigidas as atualizações no aplicativo que falhavam no Windows e voltavam à versão antiga quando outro programa usa a pasta do plugin. Se a atualização para esta versão também falhar, instale-a manualmente uma vez (#910)
+- **accounts** Corrigida a troca automática de conta que às vezes não ocorria quando a mensagem de cota esgotada não está em inglês
+- **subagents** Corrigido o tamanho de contexto pequeno demais do Kimi K3, GLM-5.4, MiniMax M4 e Qwen4, que também podia compactar a conversa cedo demais (#912)
+- **subagents** Corrigida a lista de modelos de subagentes de um plugin complementar que não carregava quando ele demora a iniciar (#909)
+
 ### v2.21.0-beta.33
 
 **Novidades**
@@ -351,6 +363,9 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 - **files** O motivo é informado quando um arquivo do Office fora da pasta do projeto atual não pode ser pré-visualizado (#829)
 - **perf** A visão geral rápida da barra de título não é mais atualizada enquanto a janela está oculta (PR #892)
 
+<details>
+<summary>v2.21.0-beta.31 / v2.20.0</summary>
+
 ### v2.21.0-beta.31
 
 **Novidades**
@@ -362,9 +377,6 @@ As extensões abaixo são mantidas e publicadas de forma independente por autore
 - **subagents** Correção dos subagentes concluídos que continuavam esperando, ou esgotavam o tempo e perdiam o resultado, porque um programa iniciado por eles ainda estava em execução
 - **sidebar** Correção da alteração do número de conversas por projeto na barra lateral, que não tinha efeito no Antigravity 2.43 e posteriores (PR #880)
 - **subagents** Correção do texto não enviado que aparecia em outra sessão ao alternar entre sessões de subagentes (PR #875)
-
-<details>
-<summary>v2.21.0-beta.30 / v2.20.0</summary>
 
 ### v2.21.0-beta.30
 

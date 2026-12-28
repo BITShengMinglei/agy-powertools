@@ -327,6 +327,18 @@ The extensions below are maintained and published independently by community aut
 
 ## Changelog
 
+### v2.21.0-beta.34
+
+**Features**
+- **ai** Prompt enhancement can adjust the order and wording to suit the selected model. Off by default (PR #904)
+- **ai** Hide more kinds of secret keys in content sent to AI services (PR #905)
+
+**Bug Fixes**
+- **update** Fix in-app updates on Windows failing and returning to the old version when another program is using the plugin folder. If updating to this version still fails, install it manually once (#910)
+- **accounts** Fix accounts sometimes not switching automatically when the message about used up quota is not in English
+- **subagents** Fix the context length of Kimi K3, GLM-5.4, MiniMax M4 and Qwen4 shown too small, which could also compact the conversation too early (#912)
+- **subagents** Fix subagent models from a companion plugin not loading when the plugin starts slowly (#909)
+
 ### v2.21.0-beta.33
 
 **Features**
@@ -351,6 +363,9 @@ The extensions below are maintained and published independently by community aut
 - **files** Explain why an Office file outside the current project folder cannot be previewed (#829)
 - **perf** Stop refreshing the title bar quick overview while the window is hidden (PR #892)
 
+<details>
+<summary>v2.21.0-beta.31 / v2.20.0</summary>
+
 ### v2.21.0-beta.31
 
 **Features**
@@ -362,9 +377,6 @@ The extensions below are maintained and published independently by community aut
 - **subagents** Fix finished subagents still waiting, or timing out and losing the result, because a program they started was still running
 - **sidebar** Fix changes to the number of conversations shown per project in the sidebar having no effect on Antigravity 2.43 and later (PR #880)
 - **subagents** Fix unsent text appearing in another session after switching between subagent sessions (PR #875)
-
-<details>
-<summary>v2.21.0-beta.30 / v2.20.0</summary>
 
 ### v2.21.0-beta.30
 

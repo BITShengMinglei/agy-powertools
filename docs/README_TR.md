@@ -327,6 +327,18 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 
 ## Sürüm Notları
 
+### v2.21.0-beta.34
+
+**Yeni Özellikler**
+- **ai** İstem geliştirme, sıralamayı ve ifadeyi seçilen modele göre ayarlayabilir. Varsayılan olarak kapalıdır (PR #904)
+- **ai** Yapay zekâ hizmetlerine gönderilen içerikte daha fazla anahtar biçimi gizlenir (PR #905)
+
+**Hata Düzeltmeleri**
+- **update** Windows’ta başka bir program eklenti klasörünü kullanırken uygulama içi güncellemenin başarısız olup eski sürüme dönmesi düzeltildi. Bu sürüme güncelleme de başarısız olursa bir kez elle yükleyin (#910)
+- **accounts** Kota bitti mesajı İngilizce olmadığında hesabın bazen otomatik olarak değişmemesi düzeltildi
+- **subagents** Kimi K3, GLM-5.4, MiniMax M4 ve Qwen4 için bağlam uzunluğunun çok küçük gösterilmesi ve konuşmanın erken sıkıştırılabilmesi düzeltildi (#912)
+- **subagents** Yardımcı eklenti yavaş başladığında alt ajan modellerinin yüklenmemesi düzeltildi (#909)
+
 ### v2.21.0-beta.33
 
 **Yeni Özellikler**
@@ -351,6 +363,9 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **files** Geçerli proje klasörünün dışındaki bir Office dosyası önizlenemediğinde nedeni gösterilir (#829)
 - **perf** Pencere gizliyken başlık çubuğundaki hızlı genel bakış artık yenilenmez (PR #892)
 
+<details>
+<summary>v2.21.0-beta.31 / v2.20.0</summary>
+
 ### v2.21.0-beta.31
 
 **Yeni Özellikler**
@@ -362,9 +377,6 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **subagents** Tamamlanan alt ajanların, başlattıkları bir program hâlâ çalıştığı için beklemeye devam etmesi veya zaman aşımına uğrayıp sonucu kaybetmesi düzeltildi
 - **sidebar** Antigravity 2.43 ve sonrasında kenar çubuğunda proje başına gösterilen sohbet sayısını değiştirmenin etkisiz kalması düzeltildi (PR #880)
 - **subagents** Alt ajan oturumları arasında geçiş yapınca gönderilmemiş metnin başka bir oturumda görünmesi düzeltildi (PR #875)
-
-<details>
-<summary>v2.21.0-beta.30 / v2.20.0</summary>
 
 ### v2.21.0-beta.30
 

@@ -327,6 +327,18 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 
 ## Historique des versions
 
+### v2.21.0-beta.34
+
+**Nouveautés**
+- **ai** L’amélioration des prompts peut adapter l’ordre et la formulation au modèle sélectionné. Désactivé par défaut (PR #904)
+- **ai** Davantage de formats de clés sont masqués dans les contenus envoyés aux services d’IA (PR #905)
+
+**Corrections**
+- **update** Correction des mises à jour intégrées sous Windows qui échouaient et revenaient à l’ancienne version lorsqu’un autre programme utilise le dossier du plugin. Si la mise à jour vers cette version échoue encore, installez-la une fois manuellement (#910)
+- **accounts** Correction du compte qui pouvait ne pas changer automatiquement lorsque le message de quota épuisé n’est pas en anglais
+- **subagents** Correction de la longueur de contexte trop faible affichée pour Kimi K3, GLM-5.4, MiniMax M4 et Qwen4, qui pouvait aussi provoquer une compression trop précoce (#912)
+- **subagents** Correction des modèles de sous-agents d’un plugin compagnon qui ne se chargeaient pas lorsque celui-ci démarre lentement (#909)
+
 ### v2.21.0-beta.33
 
 **Nouveautés**
@@ -351,6 +363,9 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **files** La raison est indiquée lorsqu’un fichier Office situé hors du dossier du projet actuel ne peut pas être prévisualisé (#829)
 - **perf** L’aperçu rapide de la barre de titre ne s’actualise plus lorsque la fenêtre est masquée (PR #892)
 
+<details>
+<summary>v2.21.0-beta.31 / v2.20.0</summary>
+
 ### v2.21.0-beta.31
 
 **Nouveautés**
@@ -362,9 +377,6 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **subagents** Correction des sous-agents terminés qui restaient en attente, voire expiraient en perdant le résultat, parce qu'un programme qu'ils avaient lancé tournait encore
 - **sidebar** Correction du nombre de conversations affichées par projet dans la barre latérale, dont la modification restait sans effet avec Antigravity 2.43 et versions ultérieures (PR #880)
 - **subagents** Correction du texte non envoyé qui apparaissait dans une autre session après un changement de session de sous-agent (PR #875)
-
-<details>
-<summary>v2.21.0-beta.30 / v2.20.0</summary>
 
 ### v2.21.0-beta.30
 

@@ -327,6 +327,18 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 
 ## Registro de cambios
 
+### v2.21.0-beta.34
+
+**Novedades**
+- **ai** La mejora de prompts puede adaptar el orden y la redacción al modelo seleccionado. Desactivado de forma predeterminada (PR #904)
+- **ai** Se ocultan más formatos de claves en el contenido enviado a servicios de IA (PR #905)
+
+**Correcciones**
+- **update** Se corrigen las actualizaciones en la aplicación que en Windows fallaban y volvían a la versión anterior cuando otro programa usa la carpeta del plugin. Si la actualización a esta versión también falla, instálala manualmente una vez (#910)
+- **accounts** Se corrige que la cuenta a veces no cambiara automáticamente cuando el mensaje de cuota agotada no está en inglés
+- **subagents** Se corrige la longitud de contexto demasiado pequeña de Kimi K3, GLM-5.4, MiniMax M4 y Qwen4, que también podía compactar la conversación demasiado pronto (#912)
+- **subagents** Se corrige que no se cargaran los modelos de subagentes de un plugin complementario cuando este tarda en iniciarse (#909)
+
 ### v2.21.0-beta.33
 
 **Novedades**
@@ -351,6 +363,9 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 - **files** Se indica el motivo cuando no se puede previsualizar un archivo de Office fuera de la carpeta del proyecto actual (#829)
 - **perf** El resumen rápido de la barra de título deja de actualizarse mientras la ventana está oculta (PR #892)
 
+<details>
+<summary>v2.21.0-beta.31 / v2.20.0</summary>
+
 ### v2.21.0-beta.31
 
 **Novedades**
@@ -362,9 +377,6 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 - **subagents** Se corrige que los subagentes ya terminados siguieran esperando, o agotaran el tiempo y perdieran el resultado, porque un programa que habían iniciado seguía en marcha
 - **sidebar** Se corrige que cambiar el número de conversaciones por proyecto en la barra lateral no tuviera efecto en Antigravity 2.43 y posteriores (PR #880)
 - **subagents** Se corrige que el texto sin enviar apareciera en otra sesión al cambiar entre sesiones de subagentes (PR #875)
-
-<details>
-<summary>v2.21.0-beta.30 / v2.20.0</summary>
 
 ### v2.21.0-beta.30
 

@@ -327,6 +327,18 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 
 ## Changelog
 
+### v2.21.0-beta.34
+
+**Neue Funktionen**
+- **ai** Die Prompt-Optimierung kann Reihenfolge und Formulierung an das gewählte Modell anpassen. Standardmäßig deaktiviert (PR #904)
+- **ai** In Inhalten, die an KI-Dienste gesendet werden, werden weitere Schlüsselformate unkenntlich gemacht (PR #905)
+
+**Fehlerbehebungen**
+- **update** Behoben, dass In-App-Updates unter Windows fehlschlugen und zur alten Version zurückkehrten, wenn ein anderes Programm den Plugin-Ordner verwendet. Schlägt auch das Update auf diese Version fehl, bitte einmal manuell installieren (#910)
+- **accounts** Behoben, dass das Konto teilweise nicht automatisch gewechselt wurde, wenn die Meldung über das aufgebrauchte Kontingent nicht auf Englisch war
+- **subagents** Zu klein angezeigte Kontextlänge von Kimi K3, GLM-5.4, MiniMax M4 und Qwen4 behoben, die auch zu früher Komprimierung führen konnte (#912)
+- **subagents** Behoben, dass die Subagent-Modelle eines Begleit-Plugins nicht geladen wurden, wenn das Plugin langsam startet (#909)
+
 ### v2.21.0-beta.33
 
 **Neue Funktionen**
@@ -351,6 +363,9 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **files** Zeigt den Grund an, wenn eine Office-Datei außerhalb des aktuellen Projektordners nicht in der Vorschau geöffnet werden kann (#829)
 - **perf** Die Schnellübersicht in der Titelleiste wird bei ausgeblendetem Fenster nicht mehr aktualisiert (PR #892)
 
+<details>
+<summary>v2.21.0-beta.31 / v2.20.0</summary>
+
 ### v2.21.0-beta.31
 
 **Neue Funktionen**
@@ -362,9 +377,6 @@ Die folgenden Erweiterungen werden unabhängig von Community-Autoren gepflegt un
 - **subagents** Fertige Subagenten warten nicht mehr weiter oder verlieren ihr Ergebnis durch Zeitüberschreitung, nur weil ein von ihnen gestartetes Programm noch läuft
 - **sidebar** Änderungen an der Anzahl der Unterhaltungen pro Projekt in der Seitenleiste wirken unter Antigravity 2.43 und neuer wieder (PR #880)
 - **subagents** Nicht gesendeter Text erscheint nach dem Wechsel zwischen Subagenten-Sitzungen nicht mehr in einer anderen Sitzung (PR #875)
-
-<details>
-<summary>v2.21.0-beta.30 / v2.20.0</summary>
 
 ### v2.21.0-beta.30
 
