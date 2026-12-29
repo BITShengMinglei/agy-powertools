@@ -206,6 +206,13 @@ Reinstalar conserva los ajustes guardados y no cierra Antigravity por la fuerza.
 
 Al iniciar por primera vez tras una actualización, Powertools migra la caché de uso de las fuentes activadas a `db-events-cache.sqlite` y `usage-history-cache.sqlite`. Después de cada migración correcta, conserva el archivo JSON original como copia de seguridad con la extensión `*.json.migrated.bak` para sistemas sin SQLite. Si la migración se interrumpe o la carpeta es de solo lectura, Powertools vuelve a intentarlo al iniciar o actualizar los datos. Las bases de datos originales de las conversaciones no cambian.
 
+**Si Antigravity no puede conectarse en el primer inicio y Powertools no aparece** (sin TUN ni proxy del sistema): Antigravity desactiva los complementos sin conexión. En Windows, cierra Antigravity por completo y ejecuta esto en PowerShell con tu puerto. Después, activa el proxy integrado en los ajustes de cuenta y red de Powertools.
+
+```powershell
+$env:HTTP_PROXY = $env:HTTPS_PROXY = 'http://127.0.0.1:7890'
+Start-Process "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe" -ArgumentList '--proxy-server=http://127.0.0.1:7890'
+```
+
 ### Actualizaciones y desinstalación
 
 - **Actualizaciones dentro de la app**: Abre **Powertools -> Configuración -> Acerca de -> Buscar actualizaciones** y haz clic en **Instalar actualización**. Los paquetes se verifican con SHA-256 y se revierten automáticamente si el inicio falla.
@@ -327,6 +334,28 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 
 ## Registro de cambios
 
+### v2.21.0-beta.35
+
+**Novedades**
+- **ai** La mejora de prompts también funciona al editar un mensaje enviado o mientras una conversación está en curso. Si cambias de conversación durante la reescritura, el resultado se inserta al volver
+- **subagents** Puedes enviar indicaciones a un subagente de Codex mientras se ejecuta, sin esperar a que termine (PR #916)
+- **conversation** El despliegue automático de los bloques de razonamiento y el plegado de las tarjetas MCP también se aplican a los paneles de subagentes y preguntas laterales (PR #917)
+- **quota** Los restablecimientos de cuota muestran la cuenta atrás y la hora exacta (PR #920)
+- **sidebar** En el grupo de conversaciones en curso de la barra lateral, las leídas aparecen debajo de las que se están ejecutando (#933)
+- **plugins** Se añade Family Usage al directorio de complementos. Reúne el uso de los dispositivos de un grupo familiar (PR #925)
+
+**Correcciones**
+- **accounts** Se corrige que el cambio automático de cuenta no hiciera nada al terminar la cuenta atrás, sin explicación, si había otras conversaciones en curso. Ahora indica que está esperando y cambia cuando terminan
+- **accounts** El cambio automático tiene en cuenta la cuota de 5 horas, la semanal y el plan, en lugar de elegir una cuenta con poca cuota semanal porque la de 5 horas es algo mayor
+- **pricing** Los costes de las conversaciones y del resumen usan los precios definidos en la página de precios. Carbon se calcula por defecto al triple del precio oficial de la API y se puede cambiar
+- **subagents** Se corrige que el panel de subagente acoplado a la derecha desapareciera al cambiar de conversación (#919, PR #926)
+- **overview** Se corrige que las tarjetas de progreso y cuota aparecieran a veces encima de las secciones propias de Antigravity (PR #921)
+- **quota** Se corrige que no se mostrara la hora de restablecimiento cuando la cuota volvía al 100 % a mitad de ciclo (PR #920)
+- **composer** Se corrige que los nombres largos de subagentes junto al cuadro de entrada se cortaran sin puntos suspensivos (PR #913)
+- **files** Se corrige que en Windows la ventana del editor quedara a veces oculta al abrir un archivo en VS Code u otro editor (#927, PR #932)
+- **wsl** Se corrige que en WSL la opción de abrir la carpeta de un archivo abriera siempre Documentos (#929)
+- **macos** Se corrige que los reinicios automáticos en macOS y Linux cerraran a veces una ventana recién abierta (#934)
+
 ### v2.21.0-beta.34
 
 **Novedades**
@@ -348,6 +377,9 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 **Correcciones**
 - **quota** Se corrigen la fecha y el orden incorrectos del ciclo anterior en el gráfico de evolución de la cuota tras un restablecimiento anticipado
 
+<details>
+<summary>v2.21.0-beta.32 / v2.20.0</summary>
+
 ### v2.21.0-beta.32
 
 **Novedades**
@@ -362,9 +394,6 @@ Las extensiones siguientes son mantenidas y publicadas de forma independiente po
 - **wsl** Se corrige que el contexto y la velocidad desaparecieran repetidamente en la ventana de Windows cuando otro equipo se conecta a WSL por SSH, o al ejecutar la versión de Linux de Antigravity en WSL (#897)
 - **files** Se indica el motivo cuando no se puede previsualizar un archivo de Office fuera de la carpeta del proyecto actual (#829)
 - **perf** El resumen rápido de la barra de título deja de actualizarse mientras la ventana está oculta (PR #892)
-
-<details>
-<summary>v2.21.0-beta.31 / v2.20.0</summary>
 
 ### v2.21.0-beta.31
 

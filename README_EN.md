@@ -206,6 +206,13 @@ Reinstalling keeps saved settings and does not force-close Antigravity. Restart 
 
 On the first launch after an upgrade, Powertools moves usage caches for enabled sources to `db-events-cache.sqlite` and `usage-history-cache.sqlite`. After each successful migration, it keeps the original JSON file as a `*.json.migrated.bak` backup for systems without SQLite. If migration is interrupted or the folder is read-only, Powertools retries on a later launch or refresh. The original conversation databases stay unchanged.
 
+**If Antigravity cannot get online on the first start and Powertools does not appear** (no TUN or system proxy): Antigravity turns plugins off while it is offline. On Windows, quit Antigravity completely and run this in PowerShell with your own port. Then turn on the built-in proxy in the Powertools account and network settings.
+
+```powershell
+$env:HTTP_PROXY = $env:HTTPS_PROXY = 'http://127.0.0.1:7890'
+Start-Process "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe" -ArgumentList '--proxy-server=http://127.0.0.1:7890'
+```
+
 ### Updates and uninstall
 
 - **In-app updates**: Open **Powertools -> Settings -> About -> Check for updates** and click **Install update**. Packages are SHA-256 verified and roll back automatically if startup fails.
@@ -327,6 +334,28 @@ The extensions below are maintained and published independently by community aut
 
 ## Changelog
 
+### v2.21.0-beta.35
+
+**Features**
+- **ai** Prompt enhancement also works while editing a sent message or while a conversation is running. If you switch conversations during a rewrite, the result is filled in when you return
+- **subagents** You can send guidance to a Codex subagent while it is running, without waiting for it to finish (PR #916)
+- **conversation** Expanding thinking blocks and collapsing MCP tool cards automatically now also apply to subagent and side question panes (PR #917)
+- **quota** Quota reset times show both a countdown and the exact time (PR #920)
+- **sidebar** In the sidebar group of running conversations, read conversations are placed below running ones (#933)
+- **plugins** Add Family Usage to the companion plugin directory. It combines usage from the devices in a family group (PR #925)
+
+**Bug Fixes**
+- **accounts** Fix automatic account switching doing nothing after its countdown, without explanation, when other conversations were still running. It now says that it is waiting and switches after they finish
+- **accounts** Automatic switching weighs the 5-hour quota, the weekly quota and the plan, instead of choosing an account with little weekly quota because its 5-hour quota is slightly higher
+- **pricing** Costs in conversations and Overview use the prices set on the Pricing page. Carbon is counted at 3x the official API price by default, which you can change
+- **subagents** Fix the subagent panel docked on the right disappearing after switching conversations (#919, PR #926)
+- **overview** Fix the task progress and quota cards sometimes appearing above Antigravity’s own sections (PR #921)
+- **quota** Fix the reset time being hidden when a quota returns to 100% in the middle of a cycle (PR #920)
+- **composer** Fix long subagent names next to the input box being cut off without an ellipsis (PR #913)
+- **files** Fix the editor window sometimes staying hidden when opening a file in VS Code or another editor on Windows (#927, PR #932)
+- **wsl** Fix the option to open a file’s folder always opening Documents in WSL (#929)
+- **macos** Fix automatic restarts on macOS and Linux sometimes closing a window that was just opened (#934)
+
 ### v2.21.0-beta.34
 
 **Features**
@@ -348,6 +377,9 @@ The extensions below are maintained and published independently by community aut
 **Bug Fixes**
 - **quota** Fix the wrong date and order of the previous cycle in the "Plan quota history" chart after an early quota reset
 
+<details>
+<summary>v2.21.0-beta.32 / v2.20.0</summary>
+
 ### v2.21.0-beta.32
 
 **Features**
@@ -362,9 +394,6 @@ The extensions below are maintained and published independently by community aut
 - **wsl** Fix context and speed repeatedly disappearing in the Windows window when another computer connects to WSL over SSH, or when the Linux version of Antigravity runs in WSL (#897)
 - **files** Explain why an Office file outside the current project folder cannot be previewed (#829)
 - **perf** Stop refreshing the title bar quick overview while the window is hidden (PR #892)
-
-<details>
-<summary>v2.21.0-beta.31 / v2.20.0</summary>
 
 ### v2.21.0-beta.31
 

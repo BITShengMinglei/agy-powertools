@@ -206,6 +206,13 @@ La réinstallation conserve les paramètres enregistrés et ne ferme pas Antigra
 
 Au premier démarrage après une mise à jour, Powertools transfère le cache d’utilisation des sources activées vers `db-events-cache.sqlite` et `usage-history-cache.sqlite`. Après chaque transfert réussi, le fichier JSON d’origine est conservé avec le suffixe `*.json.migrated.bak` pour les systèmes sans SQLite. En cas d’interruption ou si le dossier est en lecture seule, Powertools réessaie au prochain démarrage ou à la prochaine actualisation. Les bases de données des conversations restent intactes.
 
+**Si Antigravity ne peut pas se connecter au premier démarrage et que Powertools n’apparaît pas** (sans TUN ni proxy système) : Antigravity désactive les plugins hors ligne. Sous Windows, quittez complètement Antigravity, exécutez cette commande dans PowerShell avec votre port, puis activez le proxy intégré dans les réglages de compte et de réseau de Powertools.
+
+```powershell
+$env:HTTP_PROXY = $env:HTTPS_PROXY = 'http://127.0.0.1:7890'
+Start-Process "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe" -ArgumentList '--proxy-server=http://127.0.0.1:7890'
+```
+
 ### Mises à jour et désinstallation
 
 - **Mises à jour dans l'application** : ouvrez **Powertools -> Paramètres -> À propos -> Vérifier les mises à jour** puis cliquez sur **Installer la mise à jour**. Les paquets sont vérifiés par SHA-256 et restaurés automatiquement en cas d'échec au démarrage.
@@ -327,6 +334,28 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 
 ## Historique des versions
 
+### v2.21.0-beta.35
+
+**Nouveautés**
+- **ai** L’amélioration des prompts fonctionne aussi lors de la modification d’un message envoyé ou pendant qu’une conversation est en cours. Si vous changez de conversation pendant la réécriture, le résultat est inséré à votre retour
+- **subagents** Vous pouvez envoyer des consignes à un sous-agent Codex pendant son exécution, sans attendre la fin (PR #916)
+- **conversation** Le dépliage automatique des blocs de réflexion et le repli des cartes d’outils MCP s’appliquent aussi aux volets de sous-agent et de question annexe (PR #917)
+- **quota** Les réinitialisations de quota affichent à la fois un compte à rebours et l’heure exacte (PR #920)
+- **sidebar** Dans le groupe des conversations en cours de la barre latérale, les conversations lues passent sous celles en cours (#933)
+- **plugins** Ajout de Family Usage au répertoire des plugins compagnons. Il regroupe l’utilisation des appareils d’un groupe familial (PR #925)
+
+**Corrections**
+- **accounts** Correction du changement automatique de compte qui ne faisait rien à la fin du compte à rebours, sans explication, si d’autres conversations étaient en cours. L’attente est désormais indiquée et le changement a lieu ensuite
+- **accounts** Le changement automatique tient compte du quota de 5 heures, du quota hebdomadaire et du forfait, au lieu de choisir un compte presque épuisé pour la semaine parce que son quota de 5 heures est un peu plus élevé
+- **pricing** Les coûts des conversations et de la vue d’ensemble utilisent les prix définis dans la page Tarifs. Carbon est compté par défaut à 3 fois le prix officiel de l’API, ce que vous pouvez modifier
+- **subagents** Correction du volet de sous-agent ancré à droite qui disparaissait après un changement de conversation (#919, PR #926)
+- **overview** Correction des cartes de progression et de quota parfois affichées au-dessus des sections d’Antigravity (PR #921)
+- **quota** Correction de l’heure de réinitialisation masquée lorsqu’un quota revient à 100 % en cours de cycle (PR #920)
+- **composer** Correction des noms longs de sous-agent coupés sans points de suspension près de la zone de saisie (PR #913)
+- **files** Correction de la fenêtre de l’éditeur parfois masquée à l’ouverture d’un fichier dans VS Code ou un autre éditeur sous Windows (#927, PR #932)
+- **wsl** Correction de l’ouverture du dossier contenant un fichier, qui ouvrait toujours Documents sous WSL (#929)
+- **macos** Correction des redémarrages automatiques qui fermaient parfois une fenêtre venant d’être ouverte sous macOS et Linux (#934)
+
 ### v2.21.0-beta.34
 
 **Nouveautés**
@@ -348,6 +377,9 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 **Corrections**
 - **quota** Correction de la date et de l’ordre erronés du cycle précédent dans le graphique d’évolution du quota après une réinitialisation anticipée
 
+<details>
+<summary>v2.21.0-beta.32 / v2.20.0</summary>
+
 ### v2.21.0-beta.32
 
 **Nouveautés**
@@ -362,9 +394,6 @@ Les extensions ci-dessous sont maintenues et publiées indépendamment par des a
 - **wsl** Correction du contexte et de la vitesse qui disparaissaient à répétition dans la fenêtre Windows lorsqu’un autre ordinateur se connecte à WSL en SSH, ou lorsque la version Linux d’Antigravity s’exécute dans WSL (#897)
 - **files** La raison est indiquée lorsqu’un fichier Office situé hors du dossier du projet actuel ne peut pas être prévisualisé (#829)
 - **perf** L’aperçu rapide de la barre de titre ne s’actualise plus lorsque la fenêtre est masquée (PR #892)
-
-<details>
-<summary>v2.21.0-beta.31 / v2.20.0</summary>
 
 ### v2.21.0-beta.31
 

@@ -206,6 +206,13 @@ Yeniden kurulum kayıtlı ayarları korur ve Antigravity'yi zorla kapatmaz. Gör
 
 Güncellemeden sonraki ilk açılışta Powertools, etkin kaynakların kullanım önbelleğini `db-events-cache.sqlite` ve `usage-history-cache.sqlite` dosyalarına taşır. Başarıyla taşınan her JSON dosyasının aslını SQLite desteği olmayan sistemler için `*.json.migrated.bak` adıyla yedekler. Aktarım kesilirse veya klasör salt okunursa bir sonraki açılışta ya da yenilemede yeniden dener. Özgün sohbet veritabanları değişmez.
 
+**İlk başlatmada bağlantı kurulamıyor ve Powertools görünmüyorsa** (TUN veya sistem proxy’si yokken): Antigravity çevrimdışıyken eklentileri kapatır. Windows’ta Antigravity’den tamamen çıkın ve PowerShell’de kendi bağlantı noktanızla bu komutu çalıştırın. Ardından Powertools hesap ve ağ ayarlarından yerleşik proxy’yi açın.
+
+```powershell
+$env:HTTP_PROXY = $env:HTTPS_PROXY = 'http://127.0.0.1:7890'
+Start-Process "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe" -ArgumentList '--proxy-server=http://127.0.0.1:7890'
+```
+
 ### Güncelleme ve Kaldırma
 
 - **Uygulama içi güncellemeler**: **Powertools -> Ayarlar -> Hakkında -> Güncellemeleri denetle** yolunu açın ve **Güncellemeyi yükle** seçeneğine tıklayın. Paketler SHA-256 ile doğrulanır ve başlatma başarısız olursa otomatik olarak geri alınır.
@@ -327,6 +334,28 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 
 ## Sürüm Notları
 
+### v2.21.0-beta.35
+
+**Yeni Özellikler**
+- **ai** İstem geliştirme, gönderilmiş bir mesaj düzenlenirken veya konuşma çalışırken de kullanılabilir. Yeniden yazma sırasında başka bir konuşmaya geçerseniz sonuç, geri döndüğünüzde eklenir
+- **subagents** Çalışan bir Codex alt aracısına, bitmesini beklemeden yönlendirme gönderebilirsiniz (PR #916)
+- **conversation** Düşünme bloklarını otomatik açma ve MCP araç kartlarını otomatik daraltma artık alt aracı ve yan soru panellerinde de geçerli (PR #917)
+- **quota** Kota sıfırlamaları hem geri sayımı hem de kesin saati gösterir (PR #920)
+- **sidebar** Kenar çubuğundaki devam edenler grubunda okunmuş konuşmalar, çalışan konuşmaların altında yer alır (#933)
+- **plugins** Yardımcı eklenti dizinine Family Usage eklendi. Aile grubundaki cihazların kullanımını bir araya getirir (PR #925)
+
+**Hata Düzeltmeleri**
+- **accounts** Başka konuşmalar çalışırken geri sayım bittiğinde otomatik hesap geçişinin açıklama olmadan yapılmaması düzeltildi. Artık beklediği gösterilir ve konuşmalar bitince geçiş yapılır
+- **accounts** Otomatik geçiş 5 saatlik kotayı, haftalık kotayı ve planı birlikte değerlendirir; 5 saatlik kotası biraz yüksek diye haftalık kotası az olan hesabı seçmez
+- **pricing** Konuşmalardaki ve genel bakıştaki maliyetler, Fiyatlandırma sayfasındaki fiyatlarla hesaplanır. Carbon varsayılan olarak resmi API fiyatının 3 katıyla hesaplanır ve değiştirilebilir
+- **subagents** Konuşma değiştirildikten sonra sağda açık olan alt aracı panelinin kaybolması düzeltildi (#919, PR #926)
+- **overview** Görev ilerlemesi ve kota kartlarının bazen Antigravity’nin kendi bölümlerinin üstünde görünmesi düzeltildi (PR #921)
+- **quota** Kota döngü ortasında %100’e döndüğünde sıfırlama zamanının gösterilmemesi düzeltildi (PR #920)
+- **composer** Giriş kutusunun yanındaki uzun alt aracı adlarının üç nokta olmadan kesilmesi düzeltildi (PR #913)
+- **files** Windows’ta bir dosya VS Code veya başka bir düzenleyicide açılırken pencerenin bazen gizli kalması düzeltildi (#927, PR #932)
+- **wsl** WSL’de bir dosyanın klasörünü açma seçeneğinin her zaman Belgeler klasörünü açması düzeltildi (#929)
+- **macos** macOS ve Linux’ta otomatik yeniden başlatmanın bazen yeni açılan pencereyi kapatması düzeltildi (#934)
+
 ### v2.21.0-beta.34
 
 **Yeni Özellikler**
@@ -348,6 +377,9 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 **Hata Düzeltmeleri**
 - **quota** Kota erken sıfırlandıktan sonra plan kotası geçmişi grafiğinde önceki döngünün tarihinin ve sırasının yanlış gösterilmesi düzeltildi
 
+<details>
+<summary>v2.21.0-beta.32 / v2.20.0</summary>
+
 ### v2.21.0-beta.32
 
 **Yeni Özellikler**
@@ -362,9 +394,6 @@ Aşağıdaki uzantılar topluluk yazarları tarafından bağımsız olarak geli�
 - **wsl** Başka bir bilgisayar WSL’ye SSH ile bağlandığında veya WSL’de Antigravity’nin Linux sürümü çalıştığında Windows penceresinde bağlam ve hızın tekrar tekrar kaybolması düzeltildi (#897)
 - **files** Geçerli proje klasörünün dışındaki bir Office dosyası önizlenemediğinde nedeni gösterilir (#829)
 - **perf** Pencere gizliyken başlık çubuğundaki hızlı genel bakış artık yenilenmez (PR #892)
-
-<details>
-<summary>v2.21.0-beta.31 / v2.20.0</summary>
 
 ### v2.21.0-beta.31
 

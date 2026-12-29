@@ -206,6 +206,13 @@ sh ./install.sh
 
 升级后首次启动时，Powertools 会自动将已启用来源的用量缓存迁移到 `db-events-cache.sqlite` 和 `usage-history-cache.sqlite`。迁移成功后，原 JSON 文件会保留为 `*.json.migrated.bak` 备份，供不支持 SQLite 的环境读取。若迁移中断或目录只读，后续启动或刷新时会重试。原始会话数据库不受影响。
 
+**首次启动连不上网、看不到 Powertools 入口时**（没有开启 TUN 或系统代理）：Antigravity 连不上网时会停用插件。Windows 上请先完全退出 Antigravity，在 PowerShell 中运行下面的命令（端口换成自己的），进入后再到「账号与网络」开启独立代理。
+
+```powershell
+$env:HTTP_PROXY = $env:HTTPS_PROXY = 'http://127.0.0.1:7890'
+Start-Process "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe" -ArgumentList '--proxy-server=http://127.0.0.1:7890'
+```
+
 ### 更新与卸载
 
 - **应用内更新**：前往 **Powertools -> 设置 -> 关于 -> 检查更新**，点击 **立即更新**；安装包经过 SHA-256 校验，启动异常会自动回滚旧版。
@@ -327,6 +334,28 @@ sh ./install.sh
 
 ## 更新日志
 
+### v2.21.0-beta.35
+
+**新功能**
+- **ai** 编辑已发送的消息或对话运行时，也可以使用提示词增强；改写途中切换到其他对话，切回来后会填入结果
+- **subagents** Codex 子智能体运行中也可以插话，不必等它完成 (PR #916)
+- **conversation** 「思考块默认展开」和「MCP 工具卡片自动收起」也会用于子智能体和旁问面板 (PR #917)
+- **quota** 额度重置时间会同时显示倒计时和具体时刻 (PR #920)
+- **sidebar** 侧栏「进行中」分组里，已读的对话会排到运行中的对话下面 (#933)
+- **plugins** 伴生插件目录新增 Family Usage，可汇总家庭组多台设备的用量 (PR #925)
+
+**问题修复**
+- **accounts** 修复自动切号倒计时结束后，因其他对话仍在运行而没有切换，也没有任何提示的问题；现在会说明正在等待，对话结束后再切换
+- **accounts** 自动切号会综合 5 小时额度、周额度和套餐来选择账号，不再因为 5 小时额度略高就选周额度很少的账号
+- **pricing** 会话和概览中的费用改为按「价格」页设置的价格计算；Carbon 默认按官方 API 价的 3 倍计算，可以自行修改
+- **subagents** 修复切换对话后，右侧打开的子智能体面板消失的问题 (#919, PR #926)
+- **overview** 修复任务进度和额度卡片可能排在 Antigravity 自带内容上方的问题 (PR #921)
+- **quota** 修复周期中途恢复到 100% 后，不显示重置时间的问题 (PR #920)
+- **composer** 修复输入框旁较长的子智能体名称被截断且没有省略号的问题 (PR #913)
+- **files** 修复 Windows 上用 VS Code 等编辑器打开文件时，编辑器窗口可能不显示的问题 (#927, PR #932)
+- **wsl** 修复在 WSL 中点击「打开所在文件夹」时，总是打开「文档」文件夹的问题 (#929)
+- **macos** 修复 macOS 和 Linux 上自动重启时，可能把刚打开的新窗口一起关掉的问题 (#934)
+
 ### v2.21.0-beta.34
 
 **新功能**
@@ -348,6 +377,9 @@ sh ./install.sh
 **问题修复**
 - **quota** 修复「套餐额度变化」图表中，额度提前重置后，上一周期的日期和先后顺序显示错误的问题
 
+<details>
+<summary>v2.21.0-beta.32 / v2.20.0</summary>
+
 ### v2.21.0-beta.32
 
 **新功能**
@@ -362,9 +394,6 @@ sh ./install.sh
 - **wsl** 修复从其他电脑通过 SSH 连接 WSL，或在 WSL 中运行 Linux 版 Antigravity 时，Windows 窗口的上下文和速度反复消失的问题 (#897)
 - **files** 无法预览当前项目文件夹以外的 Office 文件时，会说明具体原因 (#829)
 - **perf** 窗口隐藏时，标题栏快捷概览不再继续刷新 (PR #892)
-
-<details>
-<summary>v2.21.0-beta.31 / v2.20.0</summary>
 
 ### v2.21.0-beta.31
 

@@ -206,6 +206,13 @@ sh ./install.sh
 
 升級後首次啟動時，Powertools 會自動將已啟用來源的用量快取移轉至 `db-events-cache.sqlite` 和 `usage-history-cache.sqlite`。移轉成功後，原始 JSON 檔會保留為 `*.json.migrated.bak` 備份，供不支援 SQLite 的環境讀取。若移轉中斷或資料夾為唯讀，之後啟動或重新整理時會重試。原始對話資料庫維持不變。
 
+**首次啟動連不上網、看不到 Powertools 入口時**（沒有開啟 TUN 或系統代理）：Antigravity 連不上網時會停用外掛。Windows 上請先完全結束 Antigravity，在 PowerShell 中執行下面的命令（連接埠換成自己的），進入後再到「帳號與網路」開啟獨立代理。
+
+```powershell
+$env:HTTP_PROXY = $env:HTTPS_PROXY = 'http://127.0.0.1:7890'
+Start-Process "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe" -ArgumentList '--proxy-server=http://127.0.0.1:7890'
+```
+
 ### 更新與解除安裝
 
 - **應用內更新**：前往 **Powertools -> 設定 -> 關於 -> 檢查更新**，點擊 **立即更新**；安裝套件經過 SHA-256 校驗，啟動異常會自動回滾舊版。
@@ -327,6 +334,28 @@ sh ./install.sh
 
 ## 更新日誌
 
+### v2.21.0-beta.35
+
+**新功能**
+- **ai** 編輯已傳送的訊息或對話執行時，也可以使用提示詞增強；改寫途中切換到其他對話，切回來後會填入結果
+- **subagents** Codex 子智慧體執行中也可以插話，不必等它完成 (PR #916)
+- **conversation** 「思考區塊預設展開」和「MCP 工具卡片自動收合」也會用於子智慧體和旁問面板 (PR #917)
+- **quota** 額度重置時間會同時顯示倒數和具體時刻 (PR #920)
+- **sidebar** 側欄「進行中」分組裡，已讀的對話會排到執行中的對話下面 (#933)
+- **plugins** 伴生外掛目錄新增 Family Usage，可彙整家庭群組多台裝置的用量 (PR #925)
+
+**問題修復**
+- **accounts** 修復自動切換帳號倒數結束後，因其他對話仍在執行而沒有切換，也沒有任何提示的問題；現在會說明正在等待，對話結束後再切換
+- **accounts** 自動切換帳號會綜合 5 小時額度、週額度和方案來選擇帳號，不再因為 5 小時額度略高就選週額度很少的帳號
+- **pricing** 對話和概覽中的費用改為依「價格」頁設定的價格計算；Carbon 預設依官方 API 價格的 3 倍計算，可以自行修改
+- **subagents** 修復切換對話後，右側開啟的子智慧體面板消失的問題 (#919, PR #926)
+- **overview** 修復任務進度和額度卡片可能排在 Antigravity 內建內容上方的問題 (PR #921)
+- **quota** 修復週期中途恢復到 100% 後，不顯示重置時間的問題 (PR #920)
+- **composer** 修復輸入框旁較長的子智慧體名稱被截斷且沒有省略號的問題 (PR #913)
+- **files** 修復 Windows 上用 VS Code 等編輯器開啟檔案時，編輯器視窗可能不顯示的問題 (#927, PR #932)
+- **wsl** 修復在 WSL 中點擊「開啟所在資料夾」時，總是開啟「文件」資料夾的問題 (#929)
+- **macos** 修復 macOS 和 Linux 上自動重新啟動時，可能把剛開啟的新視窗一起關掉的問題 (#934)
+
 ### v2.21.0-beta.34
 
 **新功能**
@@ -348,6 +377,9 @@ sh ./install.sh
 **問題修復**
 - **quota** 修復「套餐額度變化」圖表中，額度提前重置後，上一週期的日期和先後順序顯示錯誤的問題
 
+<details>
+<summary>v2.21.0-beta.32 / v2.20.0</summary>
+
 ### v2.21.0-beta.32
 
 **新功能**
@@ -362,9 +394,6 @@ sh ./install.sh
 - **wsl** 修復從其他電腦透過 SSH 連線 WSL，或在 WSL 中執行 Linux 版 Antigravity 時，Windows 視窗的上下文和速度反覆消失的問題 (#897)
 - **files** 無法預覽目前專案資料夾以外的 Office 檔案時，會說明具體原因 (#829)
 - **perf** 視窗隱藏時，標題列快捷概覽不再繼續重新整理 (PR #892)
-
-<details>
-<summary>v2.21.0-beta.31 / v2.20.0</summary>
 
 ### v2.21.0-beta.31
 

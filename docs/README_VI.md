@@ -206,6 +206,13 @@ Cài đặt lại giữ nguyên cấu hình đã lưu và không đóng cưỡng
 
 Ở lần khởi động đầu tiên sau khi cập nhật, Powertools chuyển bộ nhớ đệm thống kê sử dụng của các nguồn đã bật sang `db-events-cache.sqlite` và `usage-history-cache.sqlite`. Sau khi chuyển thành công từng tệp, Powertools giữ lại tệp JSON gốc dưới dạng `*.json.migrated.bak` để các hệ thống không hỗ trợ SQLite có thể đọc được. Nếu quá trình bị gián đoạn hoặc thư mục ở chế độ chỉ đọc, Powertools sẽ thử lại khi khởi động hoặc làm mới dữ liệu. Cơ sở dữ liệu hội thoại gốc không thay đổi.
 
+**Nếu lần khởi động đầu tiên không kết nối được và không thấy Powertools** (không dùng TUN hay proxy hệ thống): Antigravity tắt plugin khi ngoại tuyến. Trên Windows, hãy thoát hẳn Antigravity rồi chạy lệnh sau trong PowerShell với cổng của bạn. Sau đó bật proxy tích hợp trong phần cài đặt tài khoản và mạng của Powertools.
+
+```powershell
+$env:HTTP_PROXY = $env:HTTPS_PROXY = 'http://127.0.0.1:7890'
+Start-Process "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe" -ArgumentList '--proxy-server=http://127.0.0.1:7890'
+```
+
 ### Cập nhật và gỡ cài đặt
 
 - **Cập nhật trong ứng dụng**: Vào **Powertools -> Cài đặt -> Giới thiệu -> Kiểm tra cập nhật** rồi nhấn **Cài đặt bản cập nhật**. Gói cập nhật được kiểm tra SHA-256 và tự động hoàn tác nếu khởi động gặp lỗi.
@@ -327,6 +334,28 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 
 ## Lịch sử phiên bản
 
+### v2.21.0-beta.35
+
+**Tính năng mới**
+- **ai** Có thể dùng tính năng cải thiện prompt khi sửa tin nhắn đã gửi hoặc khi cuộc trò chuyện đang chạy. Nếu bạn chuyển sang cuộc trò chuyện khác trong lúc viết lại, kết quả sẽ được điền khi bạn quay lại
+- **subagents** Có thể gửi hướng dẫn cho tác tử phụ Codex khi nó đang chạy mà không cần chờ hoàn tất (PR #916)
+- **conversation** Tự động mở khối suy nghĩ và thu gọn thẻ công cụ MCP giờ cũng áp dụng cho ngăn tác tử phụ và câu hỏi bên lề (PR #917)
+- **quota** Thời điểm đặt lại hạn mức hiển thị cả đếm ngược và giờ cụ thể (PR #920)
+- **sidebar** Trong nhóm đang chạy ở thanh bên, cuộc trò chuyện đã đọc được xếp dưới cuộc trò chuyện đang chạy (#933)
+- **plugins** Thêm Family Usage vào danh mục plugin đồng hành. Plugin này tổng hợp mức sử dụng trên các thiết bị trong nhóm gia đình (PR #925)
+
+**Sửa lỗi**
+- **accounts** Sửa lỗi tự động chuyển tài khoản không thực hiện sau khi đếm ngược mà không có thông báo khi cuộc trò chuyện khác còn chạy. Giờ sẽ báo đang chờ và chuyển sau khi chúng kết thúc
+- **accounts** Tự động chuyển tài khoản xét cả hạn mức 5 giờ, hạn mức tuần và gói, không còn chọn tài khoản sắp hết hạn mức tuần chỉ vì hạn mức 5 giờ cao hơn một chút
+- **pricing** Chi phí trong cuộc trò chuyện và trang tổng quan được tính theo giá đặt ở trang Giá. Carbon mặc định tính gấp 3 lần giá API chính thức và có thể thay đổi
+- **subagents** Sửa lỗi ngăn tác tử phụ ở bên phải biến mất sau khi chuyển cuộc trò chuyện (#919, PR #926)
+- **overview** Sửa lỗi thẻ tiến độ và hạn mức đôi khi nằm trên các mục có sẵn của Antigravity (PR #921)
+- **quota** Sửa lỗi không hiển thị thời điểm đặt lại khi hạn mức trở về 100% giữa chu kỳ (PR #920)
+- **composer** Sửa lỗi tên dài của tác tử phụ cạnh ô nhập bị cắt mà không có dấu ba chấm (PR #913)
+- **files** Sửa lỗi trên Windows cửa sổ trình soạn thảo có thể không hiện khi mở tệp bằng VS Code hoặc trình khác (#927, PR #932)
+- **wsl** Sửa lỗi trong WSL khi mở thư mục chứa tệp luôn mở thư mục Documents (#929)
+- **macos** Sửa lỗi tự động khởi động lại trên macOS và Linux đôi khi đóng cả cửa sổ vừa mở (#934)
+
 ### v2.21.0-beta.34
 
 **Tính năng mới**
@@ -348,6 +377,9 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 **Sửa lỗi**
 - **quota** Sửa lỗi ngày và thứ tự của chu kỳ trước hiển thị sai trong biểu đồ thay đổi hạn mức sau khi hạn mức được đặt lại sớm
 
+<details>
+<summary>v2.21.0-beta.32 / v2.20.0</summary>
+
 ### v2.21.0-beta.32
 
 **Tính năng mới**
@@ -362,9 +394,6 @@ Các tiện ích dưới đây do tác giả cộng đồng duy trì và phát h
 - **wsl** Sửa lỗi ngữ cảnh và tốc độ liên tục biến mất trong cửa sổ Windows khi máy khác kết nối tới WSL qua SSH, hoặc khi chạy Antigravity bản Linux trong WSL (#897)
 - **files** Nêu rõ lý do khi không thể xem trước tệp Office nằm ngoài thư mục dự án hiện tại (#829)
 - **perf** Tổng quan nhanh trên thanh tiêu đề không còn làm mới khi cửa sổ bị ẩn (PR #892)
-
-<details>
-<summary>v2.21.0-beta.31 / v2.20.0</summary>
 
 ### v2.21.0-beta.31
 
