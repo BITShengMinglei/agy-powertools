@@ -238,6 +238,41 @@ test('Thinking RPC forwards the cache opt-out and native shutdown flushes the tr
   assert.equal(flushes, 1);
 });
 
+test('session and dashboard costs use the prices set on the Pricing page, including the Carbon 3x default', async t => {
+  const appDataDir = mkdtempSync(join(tmpdir(), 'agy-host-prices-'));
+  const previous = process.env.ANTIGRAVITY_APP_DATA_DIR;
+  process.env.ANTIGRAVITY_APP_DATA_DIR = appDataDir;
+  t.after(() => {
+    if (previous === undefined) delete process.env.ANTIGRAVITY_APP_DATA_DIR;
+    else process.env.ANTIGRAVITY_APP_DATA_DIR = previous;
+    rmSync(appDataDir, { recursive: true, force: true });
+  });
+  const conversationId = 'conv-prices';
+  const logs = join(appDataDir, 'brain', conversationId, '.system_generated', 'logs');
+  mkdirSync(logs, { recursive: true });
+  writeFileSync(join(logs, 'transcript.jsonl'), '{}\n');
+  const at = Date.now();
+  const requests = ['gemini-4-carbon', 'gemini-4-neon'].map((model, index) => ({ id: `r${index}`, conversationId, model, inputTokens: 1_000_000, timestampMs: at }));
+  const { rpc, dataDir } = await startHost(t, {
+    evaluateProbe: () => ({ result: { value: { isHub: true } } }),
+    options: {
+      settings: { get: () => ({ enabled: true, language: 'en' }) },
+      parseSessionData: id => ({ conversationId: id, requests })
+    }
+  });
+  writeFileSync(join(dataDir, 'pricing.json'), JSON.stringify({
+    rates: [{ model: 'gemini-4-carbon', input: 4, cache: 0.2, output: 20 }, { model: 'gemini-4-neon', input: 3, cache: 0.15, output: 15 }]
+  }));
+  const state = knownRev => rpc('state', undefined, { conversationId, knownRev });
+  const first = await state();
+  assert.equal(first.costUsd, 4 * 3 + 3);
+
+  await rpc('pricing.setOverride', undefined, { model: 'gemini-4-carbon', override: { multiplier: 1 } });
+  const official = await state(first.stateRev);
+  assert.equal(official.costUsd, 4 + 3, 'an edited multiplier applies without a restart');
+  assert.notEqual(official.stateRev, first.stateRev);
+});
+
 test('local state revises cached pricing at UTC midnight and sends settings changes without reparsing', async t => {
   const appDataDir = mkdtempSync(join(tmpdir(), 'agy-host-state-'));
   const previous = process.env.ANTIGRAVITY_APP_DATA_DIR;
