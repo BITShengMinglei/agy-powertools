@@ -3510,7 +3510,7 @@ test('Issues #444 & #453: inspector sidecar timestamps status logs and skips lau
   assert.match(mainSrc, /onMissingDebugPort\(\) \{\s*if \(remoteSsh \|\| everConnectedDebugPort\) return;\s*const current = settings\.get\(\);\s*if \(current\.enabled === false\) return;\s*missingPortPolls\+\+;\s*scheduleHealLaunchers\(\);/);
 });
 
-test('WSL reveal selects files with Explorer and opens directories and drive roots directly', async () => {
+test('WSL reveal opens the folder of a file with Explorer and selects it on Windows drives (Issue #929)', async () => {
   const calls = [];
   const options = {
     action: 'reveal', platform: 'linux', env: { WSL_DISTRO_NAME: 'Ubuntu', PATH: '/untrusted' },
@@ -3533,9 +3533,26 @@ test('WSL reveal selects files with Explorer and opens directories and drive roo
   await openLocalFile('file:///mnt/d/a%20b.txt#L42', options);
   await openLocalFile('file:///win/c/docs', options);
   await openLocalFile('file:///mnt/d', options);
-  assert.deepEqual(calls, [`/select,${unc}`, '/select,D:\\a b.txt', 'C:\\docs', 'D:\\'].map(arg => [
-    '/win/c/Windows/explorer.exe', [arg], undefined
-  ]));
+  await openLocalFile('file:///mnt/d/资料/r&d.txt', options);
+  // Without ASCII whitespace WSL would leave these unquoted and Explorer would split them.
+  await openLocalFile('file:///mnt/d/a,b/x=　y.txt', options);
+  await openLocalFile('file:///mnt/d/a,%20b.txt', options);
+  await openLocalFile('file:///mnt/d/a,b/docs', options);
+  for (const path of [String.raw`\\wsl.localhost\Ubuntu\srv\a,b\c.txt`, String.raw`\\wsl.localhost\Ubuntu\c.txt`]) {
+    await openLocalFile('file:///srv/c.txt', { ...options, runSpawn: () => ({ status: 0, stdout: path }) });
+  }
+  assert.deepEqual(calls, [
+    [String.raw`\\wsl.localhost\Ubuntu\home\dev`],
+    ['/select,', 'D:\\a b.txt'],
+    ['C:\\docs'],
+    ['D:\\'],
+    ['/select,', 'D:\\资料\\r&d.txt'],
+    ['/select,', 'D:\\a,b\\x=　y.txt '],
+    ['/select,', 'D:\\a, b.txt'],
+    ['D:\\a,b\\docs '],
+    [String.raw`\\wsl.localhost\Ubuntu\srv\a,b `],
+    ['\\\\wsl.localhost\\Ubuntu\\']
+  ].map(args => ['/win/c/Windows/explorer.exe', args, undefined]));
   await assert.rejects(openLocalFile('file:///home/dev/a', options), /wslpath/);
   await assert.rejects(openLocalFile('file:///mnt/d/a', { ...options, exists: p => !p.endsWith('.exe') }), /explorer.exe/);
   await assert.rejects(openLocalFile('file:///mnt/d/a', { ...options, spawnProcess() {
