@@ -422,12 +422,19 @@ function macRelaunchTestShell() {
   return spawnSync(shell, ['-c', 'test -x /usr/bin/awk']).status === 0 ? shell : '';
 }
 
+// Starting processes is slow in Git Bash, so the simulated runs wait fewer rounds than the real script.
+function shortenRelaunchWaits(script) {
+  const short = script.replace(/\$i -lt (\d+) \]/g, (_, rounds) => `$i -lt ${rounds > 20 ? 4 : 2} ]`);
+  assert.notEqual(short, script);
+  return short;
+}
+
 function stubMacRelaunchScript(script, setup) {
   const syncScript = script.replace(/\)\s*<\/dev\/null >\/dev\/null 2>&1 &$/, ')');
   assert.notEqual(syncScript, script);
   // By default every process keeps one start time and belongs to launchd.
   const identities = 'fake_identities() { fake_ps | sed "s/^ *\\([0-9]*\\) .*/\\1 1 Mon Dec 29 10:00:00 2026/"; }';
-  return `${identities}\n${setup}\n${syncScript
+  return `${identities}\n${setup}\n${shortenRelaunchWaits(syncScript)
     .replaceAll('/bin/ps -axww -o pid=,ppid=,lstart=', 'fake_identities')
     .replaceAll('/bin/ps ', 'fake_ps ')
     .replaceAll('/usr/bin/open ', 'fake_open ')
@@ -777,7 +784,7 @@ const relaunchTimelines = [
     trace: ['-TERM 101'], status: 1 },
   { name: 'recognizes a new window that reuses the old PID', rows: [[101, 'old', 0, '-TERM', 'main'], [102, 'old', 0, '-TERM', 'helper'], [101, 'new', 1, '', 'main']],
     trace: ['-TERM 101'], status: 1 },
-  { name: 'does not escalate once a window opens after the second TERM', rows: [[101, 'old', 0, '-TERM', 'main'], [102, 'old', 0, '-KILL', 'helper'], [201, 'new', 41, '', 'main']],
+  { name: 'does not escalate once a window opens after the second TERM', rows: [[101, 'old', 0, '-TERM', 'main'], [102, 'old', 0, '-KILL', 'helper'], [201, 'new', 5, '', 'main']],
     trace: ['-TERM 101', '-TERM 102'], status: 1 },
   { name: 'cleans up what the old app started while closing', rows: [[101, 'old', 0, '-TERM', 'main'], [102, 'old', 0, '-KILL', 'server'], [103, 'late', 2, '-TERM', 'sidecar', 102], [104, 'late', 2, '-TERM', 'helper']],
     trace: ['-TERM 101', '-TERM 102 103 104', '-KILL 102', 'open'] }
@@ -833,14 +840,12 @@ test('Linux relaunch only stops the app it replaces, never a window opened meanw
   for (const [index, { name, rows, trace, status = 0 }] of relaunchTimelines.entries()) {
     await t.test(name, () => {
       const traceFile = join(root, `${index}.log`);
-      // The Linux script waits 25 ticks before the second TERM instead of 40.
-      const linuxRows = rows.map(([pid, start, from, ...rest]) => [pid, start, from > 25 ? from - 15 : from, ...rest]);
-      const harness = `${relaunchTimelineShell(linuxRows, {
+      const harness = `${relaunchTimelineShell(rows, {
         main: '$target', sidecar: '$target main.mjs', server: '$target --type=utility', helper: '$target --type=renderer'
       })}
 target="$AGY_RELAUNCH_TARGET"
 fake_nohup() { echo open >> "$TRACE_FILE"; }
-${captured.script
+${shortenRelaunchWaits(captured.script)
         .replaceAll('cat /proc/[0-9]*/stat', 'fake_stat')
         .replaceAll(/\bps -eo /g, 'fake_ps ')
         .replaceAll(/\bkill -/g, 'fake_kill -')
