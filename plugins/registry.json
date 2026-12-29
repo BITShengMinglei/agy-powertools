@@ -293,6 +293,24 @@
       },
       "legacyCompatible": false,
       "recommendedNaming": "agy-powertools-mods-*"
+    },
+    {
+      "id": "agy-powertools-mods-family-usage",
+      "name": "agy-powertools-mods-family-usage",
+      "author": "AtWhuhu",
+      "repoUrl": "https://github.com/AtWhuhu/agy-powertools-mods-family-usage",
+      "releasesUrl": "https://github.com/AtWhuhu/agy-powertools-mods-family-usage/releases",
+      "category": "extension",
+      "summary": {
+        "zh-CN": "家庭组 / 小团队多设备用量聚合插件：局域网 P2P 自动发现（或自建 Node / Cloudflare Hub），原位融入 Powertools 顶栏，汇总请求次数、Token、费用排行与 5 小时 / 本周共享额度池估算，未装 Powertools 亦可只读兜底。",
+        "en": "Family and team multi-device usage aggregator with zero-server LAN P2P Gossip (or optional Node / Cloudflare Hub): mounts natively in Powertools tabs with leaderboards, 5h/weekly shared quota pool estimation, and read-only native fallback."
+      },
+      "riskNote": {
+        "zh-CN": "社区独立维护。注册 127.0.0.1 令牌鉴权 Sidecar 与 Skill，经本地回环 CDP 以纯 DOM API 挂载顶栏标签（设 PTMOD_FU_DISABLE_INLINE=1 可关）。只读读取 Powertools 缓存/配额（剔除邮箱等身份字段）或在缺失时以只读模式兜底解析原生会话库；仅写自身 plugin_data 目录，绝不改 app.asar、Powertools 或读取钥匙串。默认开启局域网 P2P（UDP 41234 / TCP 18787，建议公共网络修改默认口令）；可选连接用户自配 Hub；仅在手动点击一键热更新时经 SHA-256 校验从局域网节点或本仓库 GitHub 拉取代码，无静默更新。",
+        "en": "Community-maintained. 127.0.0.1 token-auth Sidecar, Skill, and loopback CDP pure-DOM tab (PTMOD_FU_DISABLE_INLINE=1 disables). Reads Powertools caches or native DBs read-only (no PII/keyrings); writes only own plugin_data; never edits app.asar/Powertools. LAN P2P (customize default token on public Wi-Fi), optional Hub, manual-click SHA-256 update."
+      },
+      "legacyCompatible": false,
+      "recommendedNaming": "agy-powertools-mods-*"
     }
   ]
 }
